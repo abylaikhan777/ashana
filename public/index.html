@@ -286,6 +286,75 @@ a.ghost:hover{background:var(--surface);box-shadow:inset 0 0 0 1px var(--sky)}
 :root[data-theme=dark] .m.a::before{color:#06201f}
 ::selection{background:rgba(15,118,110,.25)}
 @media (prefers-reduced-motion:reduce){.fill::after,.rv.in .kpi,.rv.in .box,.rv.in .cmp>div{animation:none!important}.rv{transform:none}header.top,header .badge{transition:none}}
+
+/* ===== responsive + footer ===== */
+html,body{overflow-x:clip}
+canvas,svg,video,img{max-width:100%}
+.stage{min-height:0}
+.ft{display:block;margin-top:56px;padding:40px 0 24px;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.ft-in{display:grid;grid-template-columns:1.5fr 1fr 1.3fr;gap:32px}
+.ft strong{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:8px}
+.ft p{margin:0 0 6px;line-height:1.5}
+.ft span:not(.x){font-weight:700;color:var(--ink);display:block;margin-bottom:10px}
+.ft-nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ft a{color:var(--muted);text-decoration:none;transition:color .2s,transform .2s;display:inline-block}
+.ft a:hover{color:var(--sky);transform:translateX(3px)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem}
+.ft .ft-bot span{display:inline;margin:0;font-weight:400;color:var(--muted)}
+@media (max-width:900px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media (max-width:760px){
+ .stage{aspect-ratio:4/3}
+ .ft-in{grid-template-columns:1fr;gap:22px}
+ .ft-bot{flex-direction:column;align-items:flex-start}
+ .cin{padding:96px 16px 56px}
+ .cin h1{font-size:clamp(2.1rem,10vw,3.2rem)}
+ .hs{flex-wrap:wrap;gap:14px 22px;justify-content:center}
+ h2{font-size:clamp(1.5rem,6.5vw,2rem)}
+ .btn{min-height:44px}
+ .presets{gap:6px}
+ .chat,.calc,.money{padding:16px}
+ .cmp{grid-template-columns:1fr}
+ .lane{grid-template-columns:70px 1fr;gap:8px}
+ dialog#ad{width:min(94vw,340px)}
+ .amenu{right:-8px;max-width:76vw}
+}
+@media (max-width:420px){.hs b{font-size:2rem}.rail{height:26px}}
+
+.links{display:flex;align-items:center;margin-right:10px}
+@media (max-width:860px){
+ header.top,header.top.long{padding:6px 10px;border-radius:16px;justify-content:center}
+ header.top nav{flex-wrap:nowrap;justify-content:flex-start;width:100%;gap:6px}
+ .links{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;margin-right:0;padding-bottom:6px;margin-bottom:-6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .links::-webkit-scrollbar{display:none}
+ .links a{font-size:.88rem;margin-left:12px;padding:8px 0}
+ .links a:first-child{margin-left:2px}
+ .tg,.av{flex:none}
+}
+
+/* ===== footer v2: author cards ===== */
+.ft-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.ft-brand{max-width:460px}
+.ft-nav2{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:4px}
+.ft-label{margin:30px 0 12px;font-weight:700;color:var(--ink);letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.ft-auth{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fa{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 2px rgba(22,33,43,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.fa:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--sky) 45%,var(--line));box-shadow:0 18px 36px -22px rgba(22,33,43,.45)}
+.fa-av{position:relative;flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:800 1.25rem/1 "Noto Serif",serif;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6)}
+.fa:nth-child(2) .fa-av{background:linear-gradient(135deg,#0e7490,#38bdf8)}
+.fa-av::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid var(--surface)}
+.fa-av::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--sky);opacity:0;transform:scale(.85);transition:opacity .35s,transform .35s}
+.fa:hover .fa-av::before{opacity:.55;transform:scale(1)}
+.fa-i{min-width:0}
+.fa-name{display:block;color:var(--ink);font-size:1.04rem}
+.fa-i small{display:block;color:var(--muted);margin:2px 0 9px}
+.fa-soc{display:flex;gap:8px;flex-wrap:wrap}
+.ft .fa-soc a{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--line);color:var(--muted);transition:background .2s,color .2s,transform .2s,border-color .2s}
+.ft .fa-soc a:hover{color:#fff;background:var(--sky);border-color:var(--sky);transform:translateY(-3px)}
+:root[data-theme=dark] .ft .fa-soc a:hover{color:#06201f}
+.fa-soc a[hidden]{display:none!important}
+.fa-soc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft .ft-t{margin:18px 0 0}
+@media (max-width:760px){.ft-auth{grid-template-columns:1fr}.ft-top{flex-direction:column;gap:14px}}
 </style>
 </head>
 <body>
@@ -307,7 +376,7 @@ a.ghost:hover{background:var(--surface);box-shadow:inset 0 0 0 1px var(--sky)}
 <div class="wrap">
 <header class="top">
   <span class="badge">Үздік рационализаторлық ұсыныс</span>
-  <nav><a href="#problem">Мәселе</a><a href="#solution">Шешім</a><a href="#effect">Нәтиже</a><a href="#demo">Демо</a><a href='#model'>3D</a><a href='#charts'>Диаграмма</a><a href='#ai'>AI</a><a href="#myweek">Менің аптам</a><a href="#money">Ақша</a><a href="#plan">Жоспар</a><button class="tg" id="tg" type="button" aria-label="Түнгі режим">◐</button><span class="acc" id="acc" hidden><button class="av" id="av" type="button" aria-label="Аккаунт" aria-haspopup="true" aria-expanded="false"><svg id="avi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="avl"></span></button><div class="amenu" id="am" hidden><div class="ainfo"><b id="un"></b><span id="um"></span></div><button class="btn" id="lg" type="button">Шығу</button></div></span></nav>
+  <nav><div class="links"><a href="#problem">Мәселе</a><a href="#solution">Шешім</a><a href="#effect">Нәтиже</a><a href="#demo">Демо</a><a href='#model'>3D</a><a href='#charts'>Диаграмма</a><a href='#ai'>AI</a><a href="#myweek">Менің аптам</a><a href="#money">Ақша</a><a href="#plan">Жоспар</a></div><button class="tg" id="tg" type="button" aria-label="Түнгі режим">◐</button><span class="acc" id="acc" hidden><button class="av" id="av" type="button" aria-label="Аккаунт" aria-haspopup="true" aria-expanded="false"><svg id="avi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span id="avl"></span></button><div class="amenu" id="am" hidden><div class="ainfo"><b id="un"></b><span id="um"></span></div><button class="btn" id="lg" type="button">Шығу</button></div></span></nav>
 </header>
 
 <main>
@@ -528,8 +597,15 @@ a.ghost:hover{background:var(--surface);box-shadow:inset 0 0 0 1px var(--sky)}
 </section>
 </main>
 
-<footer>
-  Автор: [Аты-жөні], [Сынып / мектеп]. Жетекші: [Мұғалім аты-жөні]. Байланыс: [email / телефон]
+<footer class="ft">
+  <div class="ft-top">
+    <div class="ft-brand"><strong>Асханадағы кезекті жою</strong><p>Оқушы тамақты сабақ кезінде алдын ала таңдайды, ал үзілісте нөмірі бойынша бірнеше секундта алады.</p></div>
+    <div class="ft-nav2"><a href="#problem">Мәселе</a><a href="#solution">Шешім</a><a href="#demo">Демо</a><a href="#money">Ақша</a><a href="#plan">Жоспар</a></div>
+  </div>
+  <div class="ft-label">Авторлар</div>
+  <div class="ft-auth"><div class="fa"><div class="fa-av" aria-hidden="true"></div><div class="fa-i"><b class="fa-name">Тұрымбет Абылайхан</b><small>Автор · 10 "В" / 221ЖББМ</small><div class="fa-soc"><a href="https://t.me/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a href="https://instagram.com/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://tiktok.com/@typicalmoid883" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg></a><a href="https://github.com/abylaikhan777" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></div></div></div><div class="fa"><div class="fa-av" aria-hidden="true"></div><div class="fa-i"><b class="fa-name">Мархабат Ерали</b><small>Автор · 10 "В" / 221ЖББМ</small><div class="fa-soc"><a href="https://t.me/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></a><a href="https://instagram.com/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://tiktok.com/@USERNAME" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg></a><a href="https://github.com/USERNAME" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></div></div></div></div>
+  <p class="ft-t">Жетекші: Сейдімбек Нұржамал</p>
+  <div class="ft-bot"><span>© 2026 Рационализаторлық ұсыныс. Сандар — болжам.</span><a href="#top">Жоғарыға ↑</a></div>
 </footer>
 </div>
 
@@ -898,6 +974,8 @@ if(host){
   });
   document.querySelectorAll('.box,.kpi,.calc,.money').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});});
   var hd=document.querySelector('header.top');function hs(){hd.classList.toggle('long',(window.scrollY||document.documentElement.scrollTop)>50);}addEventListener('scroll',hs,{passive:true});hs();
+  document.querySelectorAll('.fa').forEach(function(c){var n=c.querySelector('.fa-name').textContent.replace(/[^\p{L}]/gu,'');c.querySelector('.fa-av').textContent=(n.charAt(0)||'A').toUpperCase();});
+  document.querySelectorAll('.fa-soc a').forEach(function(a){if(/USERNAME/.test(a.getAttribute('href')))a.hidden=true;});
   /* scroll reveal */
   if(!rm&&'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
